@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#eaffd0" stop-opacity="1"/>
+      <stop offset="0.25" stop-color="#b6ff7a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#b6ff7a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a40"/>
+      <stop offset="1" stop-color="#11191c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="#04090c"/>
+  <circle cx="300" cy="58" r="70" fill="url(#glow)"/>
+  <!-- lure stalk -->
+  <path d="M176 92 C 200 30, 270 20, 300 58" fill="none" stroke="#5d7a80" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="300" cy="58" r="9" fill="#f4ffe0"/>
+  <!-- body -->
+  <path d="M60 140 C 70 80, 150 70, 200 96 C 240 116, 268 150, 262 176 C 250 214, 170 232, 112 214 C 86 206, 70 190, 60 176 L 18 206 L 26 140 L 18 92 Z" fill="url(#body)" stroke="#3f5a60" stroke-width="2"/>
+  <!-- jaw -->
+  <path d="M262 176 C 236 168, 206 170, 186 182 C 206 196, 236 198, 258 188" fill="#0a0f11" stroke="#3f5a60" stroke-width="2"/>
+  <!-- teeth -->
+  <g fill="#e8f1f2">
+    <path d="M194 180 l5 -14 l4 14 z"/><path d="M206 176 l5 -17 l4 17 z"/><path d="M219 174 l5 -15 l4 15 z"/>
+    <path d="M232 174 l4 -13 l4 13 z"/><path d="M244 175 l4 -11 l3 11 z"/>
+    <path d="M200 186 l5 13 l4 -13 z"/><path d="M214 189 l5 15 l4 -15 z"/><path d="M229 190 l4 13 l4 -13 z"/><path d="M242 188 l4 11 l3 -11 z"/>
+  </g>
+  <!-- eye -->
+  <circle cx="214" cy="128" r="11" fill="#0a0f11" stroke="#7fa3aa" stroke-width="2"/>
+  <circle cx="217" cy="125" r="3" fill="#d9f3f5"/>
+  <!-- fins -->
+  <path d="M120 200 C 126 222, 146 236, 160 232 C 150 220, 146 210, 146 204" fill="#1a2629" stroke="#3f5a60" stroke-width="2"/>
+  <path d="M110 92 C 120 66, 150 58, 168 70" fill="none" stroke="#3f5a60" stroke-width="2"/>
+  <!-- specks -->
+  <g fill="#9fd9df" opacity=".5">
+    <circle cx="40" cy="40" r="1.5"/><circle cx="90" cy="30" r="1"/><circle cx="360" cy="200" r="1.5"/><circle cx="330" cy="150" r="1"/><circle cx="140" cy="20" r="1"/><circle cx="380" cy="120" r="1"/>
+  </g>
+</svg>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Midnight Zone</title>
+  <meta name="description" content="A dive from the sunlit surface to the bottom of the Mariana Trench, and the strange animals that live in the dark.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body id="top">
+
+  <!-- Fixed depth gauge, updated as you scroll -->
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge-label">Depth</div>
+    <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div></div>
+    <div class="gauge-reading"><span id="depthReading">0</span> m</div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">The Midnight Zone</a>
+      <nav class="nav">
+        <a href="#zones">Zones</a>
+        <a href="#creatures">Creatures</a>
+        <a href="#survival">Survival</a>
+        <a href="#watch">Watch</a>
+        <a href="#data">Dives</a>
+        <a href="snake.html">Play</a>
+        <a class="nav-out" href="index.html">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+
+    <div class="hero">
+      <p class="eyebrow">A field guide to the dark</p>
+      <h1>Sunlight runs out about 1,000&nbsp;meters down. <em>Life doesn't.</em></h1>
+      <p class="hero-copy">Most of the ocean has never seen the sun. Below the twilight zone the water is pitch black, near freezing, and the pressure is crushing. Plenty of animals live there anyway, and most of them make their own light. Scroll down to sink. The gauge on the right keeps track of how deep you are.</p>
+      <a class="hero-cta" href="#zones">Start the descent</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><span class="fact-num">~4&deg;C</span><span class="fact-text">Typical water temperature in the midnight zone</span></div>
+      <div class="fact"><span class="fact-num">400&times;</span><span class="fact-text">The pressure at the surface, felt at 4,000 m</span></div>
+      <div class="fact"><span class="fact-num">3 in 4</span><span class="fact-text">Open-ocean animals that make their own light</span></div>
+    </div>
+
+    <!-- The five zones -->
+    <div class="section" id="zones">
+      <h2>Five layers of ocean</h2>
+      <p class="section-intro">Oceanographers split the water into zones by depth. Every step down means less light, colder water and more pressure.</p>
+      <div class="zone-stack">
+        <div class="zone z1"><span class="zone-depth">0 &ndash; 200 m</span><h3>Sunlight zone</h3><p>Epipelagic. There's enough light here for photosynthesis, so almost all of the ocean's plant life lives in this layer.</p></div>
+        <div class="zone z2"><span class="zone-depth">200 &ndash; 1,000 m</span><h3>Twilight zone</h3><p>Mesopelagic. The last faint blue light fades out. Many animals swim up to feed every night and come back down at dawn.</p></div>
+        <div class="zone z3"><span class="zone-depth">1,000 &ndash; 4,000 m</span><h3>Midnight zone</h3><p>Bathypelagic. No sunlight at all. The only light here comes from the animals.</p></div>
+        <div class="zone z4"><span class="zone-depth">4,000 &ndash; 6,000 m</span><h3>The abyss</h3><p>Abyssopelagic. Close to freezing, and it covers most of the deep seafloor.</p></div>
+        <div class="zone z5"><span class="zone-depth">6,000 &ndash; ~11,000 m</span><h3>The trenches</h3><p>Hadal. Deep cracks in the seafloor, down to the Challenger Deep in the Mariana Trench.</p></div>
+      </div>
+    </div>
+
+    <!-- Creatures -->
+    <div class="section" id="creatures">
+      <h2>Who lives down here</h2>
+      <p class="section-intro">Four animals that show how strange life gets once the sunlight is gone. I drew each one myself.</p>
+      <div class="creature-grid">
+        <div class="creature">
+          <img src="anglerfish.svg" alt="Illustration of a deep-sea anglerfish with a glowing lure">
+          <div class="creature-body">
+            <h3>Deep-sea anglerfish</h3>
+            <p class="latin">Melanocetus johnsonii</p>
+            <p>The female grows a fishing-rod spine with a lure on the end. Bacteria living inside the lure make it glow. In some anglerfish species the much smaller male fuses to the female for life.</p>
+          </div>
+        </div>
+        <div class="creature">
+          <img src="vampire-squid.svg" alt="Illustration of a red vampire squid with webbed arms and blue eyes">
+          <div class="creature-body">
+            <h3>Vampire squid</h3>
+            <p class="latin">Vampyroteuthis infernalis</p>
+            <p>It isn't actually a squid or an octopus. It gets its own scientific order. It drifts in low-oxygen water and eats "marine snow," the dead bits of plankton falling from above, which it catches with sticky filaments.</p>
+          </div>
+        </div>
+        <div class="creature">
+          <img src="gulper-eel.svg" alt="Illustration of a gulper eel with an enormous open mouth and a glowing tail tip">
+          <div class="creature-body">
+            <h3>Gulper eel</h3>
+            <p class="latin">Eurypharynx pelecanoides</p>
+            <p>Its loosely hinged mouth opens far wider than its body, like a pelican scooping water. The tip of its whip-thin tail has a small light organ, which may help attract prey.</p>
+          </div>
+        </div>
+        <div class="creature">
+          <img src="dumbo-octopus.svg" alt="Illustration of a pink dumbo octopus with ear-like fins">
+          <div class="creature-body">
+            <h3>Dumbo octopus</h3>
+            <p class="latin">Grimpoteuthis</p>
+            <p>The deepest-living octopus known, filmed nearly 7,000 m down. It swims by flapping two ear-shaped fins and swallows its prey whole.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Survival: ordered list with nested unordered lists -->
+    <div class="section" id="survival">
+      <h2>How to survive at 3,000 meters</h2>
+      <p class="section-intro">The animals down here keep solving the same three problems.</p>
+      <div class="survival-card">
+        <ol class="survival-list">
+          <li>
+            <strong>Make your own light</strong>
+            <ul>
+              <li>Use a glowing lure to pull prey right up to your mouth</li>
+              <li>Glow on your belly so predators below can't see your silhouette</li>
+              <li>Flash or squirt glowing ink to startle an attacker and escape</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Waste nothing</strong>
+            <ul>
+              <li>Grow a huge mouth and a stretchy stomach so you can eat anything that comes along</li>
+              <li>Eat marine snow drifting down from the surface</li>
+              <li>Live slowly and burn very little energy between meals</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Don't get crushed</strong>
+            <ul>
+              <li>Skip the air-filled swim bladder, because air spaces collapse under pressure</li>
+              <li>Keep a soft, watery body that the pressure can't squeeze</li>
+              <li>Carry molecules called piezolytes that help keep proteins working</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Embedded YouTube video -->
+    <div class="section" id="watch">
+      <h2>See it for yourself</h2>
+      <p class="section-intro">Monterey Bay Aquarium on what lives in the midnight zone, filmed by remotely operated vehicles in the deep.</p>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/3OHOYEHgudc" title="What creatures live in the Midnight Zone of the deep sea? | Into The Deep" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Embedded interactive Tableau dashboard -->
+    <div class="section" id="data">
+      <h2>Every record dive, charted</h2>
+      <p class="section-intro">Interactive Tableau dashboard of crewed dives, from the bathysphere in 1934 to the DSV <em>Limiting Factor</em> reaching the bottom of all five oceans. Hover over a sub to see each dive.</p>
+      <div class="tableau-frame">
+        <iframe src="https://public.tableau.com/views/DeepSeaExploration/ExplanatoryDashboard?:embed=y&amp;:showVizHome=no&amp;:display_count=no&amp;:toolbar=bottom" title="Deep Sea Exploration interactive Tableau dashboard" width="540" height="760" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <p class="credit">Dashboard: <a href="https://public.tableau.com/app/profile/teagan.ward2508/viz/DeepSeaExploration/ExplanatoryDashboard" target="_blank" rel="noopener">"Deep Sea Exploration" by Teagan Ward on Tableau Public</a></p>
+    </div>
+
+    <!-- Link to the web app -->
+    <div class="section" id="play">
+      <div class="play-card">
+        <div class="play-copy">
+          <p class="eyebrow">Web app</p>
+          <h2>Lure: Snake in the dark</h2>
+          <p>You're a gulper eel hunting glowing plankton in the midnight zone. You can only see what your own glow lights up, and it gets darker the deeper you go. Watch out for jellyfish.</p>
+        </div>
+        <a class="play-btn" href="snake.html">Play Lure</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>The Midnight Zone · Adam Yuhas · IS 201</span>
+      <span class="footer-links">
+        <a href="#top">Back to the surface</a>
+        <a href="snake.html">Play Lure</a>
+        <a href="index.html">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Map scroll position to ocean depth (0 m at the top, ~10,935 m at the bottom)
+    (function () {
+      var reading = document.getElementById('depthReading');
+      var fill = document.getElementById('gaugeFill');
+      var MAX_DEPTH = 10935;
+      function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var t = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        var depth = Math.round(Math.pow(t, 1.6) * MAX_DEPTH);
+        reading.textContent = depth.toLocaleString('en-US');
+        fill.style.height = (t * 100) + '%';
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

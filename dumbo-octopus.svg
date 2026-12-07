@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b8a2"/>
+      <stop offset="1" stop-color="#c9775f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="#060a10"/>
+  <!-- ear fins -->
+  <path d="M150 92 C 110 60, 92 92, 112 112 C 128 126, 146 114, 156 108 Z" fill="#e59c84" stroke="#ffd2c2" stroke-width="2"/>
+  <path d="M250 92 C 290 60, 308 92, 288 112 C 272 126, 254 114, 244 108 Z" fill="#e59c84" stroke="#ffd2c2" stroke-width="2"/>
+  <!-- head -->
+  <path d="M200 40 C 248 40, 264 86, 258 126 L 142 126 C 136 86, 152 40, 200 40 Z" fill="url(#skin)" stroke="#ffd2c2" stroke-width="2"/>
+  <!-- webbed arms (skirt) -->
+  <path d="M142 124 C 120 160, 100 196, 96 222 C 120 206, 134 214, 148 198 C 158 222, 182 226, 200 208 C 218 226, 242 222, 252 198 C 266 214, 280 206, 304 222 C 300 196, 280 160, 258 124 Z" fill="#d88a71" stroke="#ffd2c2" stroke-width="2"/>
+  <!-- eyes -->
+  <ellipse cx="180" cy="100" rx="9" ry="11" fill="#1a0f0c"/>
+  <ellipse cx="220" cy="100" rx="9" ry="11" fill="#1a0f0c"/>
+  <circle cx="183" cy="96" r="3" fill="#fff"/>
+  <circle cx="223" cy="96" r="3" fill="#fff"/>
+  <!-- seafloor -->
+  <path d="M0 246 C 80 236, 160 252, 240 242 C 300 236, 350 248, 400 240 L 400 260 L 0 260 Z" fill="#141c22"/>
+  <g fill="#9fd9df" opacity=".5">
+    <circle cx="40" cy="50" r="1.5"/><circle cx="350" cy="60" r="1"/><circle cx="60" cy="160" r="1"/><circle cx="340" cy="170" r="1.5"/><circle cx="300" cy="24" r="1"/>
+  </g>
+</svg>

@@ -1,0 +1,505 @@
+/* ==========================================================
+   The Midnight Zone: custom stylesheet written from scratch
+   ========================================================== */
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Custom background: the page darkens from surface blue to black as you scroll */
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #d8e9ee;
+  background-color: #02050a;
+  background-image: linear-gradient(
+    180deg,
+    #1b6b88 0%,
+    #0f4a66 7%,
+    #0a2f47 18%,
+    #071a2b 34%,
+    #040c16 55%,
+    #02050a 78%,
+    #000000 100%
+  );
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  color: #f1fafc;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+a {
+  color: #8fe3ec;
+}
+
+a:hover {
+  color: #c9f6fa;
+}
+
+em {
+  font-style: italic;
+  color: #b8f3d1;
+}
+
+/* ---------- Top navigation ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(3, 10, 18, 0.82);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(143, 227, 236, 0.15);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: #f1fafc;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.nav a {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a9cdd6;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #ffffff;
+}
+
+.nav .nav-out {
+  color: #b8f3d1;
+}
+
+/* ---------- Depth gauge (fixed position) ---------- */
+.gauge {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 64px;
+  text-align: center;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  color: #8fe3ec;
+}
+
+.gauge-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.gauge-track {
+  position: relative;
+  width: 4px;
+  height: 220px;
+  margin: 0 auto;
+  background: rgba(143, 227, 236, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, #8fe3ec, #b8f3d1);
+}
+
+.gauge-reading {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #e6fbff;
+}
+
+/* ---------- Page wrapper ---------- */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 96px 80px 20px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 110px 0 70px;
+  max-width: 760px;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8fe3ec;
+  margin: 0 0 14px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.hero-copy {
+  font-size: 19px;
+  color: #cfe6ec;
+  max-width: 620px;
+  margin: 0 0 30px;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid #8fe3ec;
+  border-radius: 999px;
+  color: #e6fbff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero-cta:hover {
+  background: #8fe3ec;
+  color: #031018;
+}
+
+/* ---------- Quick facts ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.fact {
+  padding: 20px;
+  background: rgba(2, 12, 22, 0.45);
+  border: 1px solid rgba(143, 227, 236, 0.18);
+  border-radius: 14px;
+}
+
+.fact-num {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #b8f3d1;
+}
+
+.fact-text {
+  font-size: 15px;
+  color: #b9d4db;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 70px 0 30px;
+}
+
+.section-intro {
+  max-width: 640px;
+  color: #b9d4db;
+  margin: 0 0 30px;
+}
+
+/* ---------- Zone stack ---------- */
+.zone-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.zone {
+  position: relative;
+  padding: 22px 24px 22px 190px;
+  min-height: 96px;
+}
+
+.zone p {
+  margin: 0;
+  color: #d4e7ec;
+}
+
+.zone h3 {
+  margin-bottom: 4px;
+}
+
+.zone-depth {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 14px;
+  color: #8fe3ec;
+}
+
+.z1 { background: #1d6f8d; }
+.z2 { background: #134b66; }
+.z3 { background: #0b2a3e; }
+.z4 { background: #071827; }
+.z5 { background: #030b13; border-bottom: 1px solid rgba(143, 227, 236, 0.15); }
+
+.z1 .zone-depth { color: #e2fbff; }
+
+/* ---------- Creatures ---------- */
+.creature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.creature {
+  background: rgba(3, 10, 18, 0.72);
+  border: 1px solid rgba(143, 227, 236, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.creature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 260;
+}
+
+.creature-body {
+  padding: 18px 22px 22px;
+}
+
+.creature-body p {
+  margin: 0;
+  color: #c6dce2;
+}
+
+.creature-body .latin {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 13px;
+  font-style: italic;
+  color: #8fe3ec;
+  margin-bottom: 10px;
+}
+
+/* ---------- Survival list (ordered list with nested unordered lists) ---------- */
+.survival-card {
+  background: rgba(3, 10, 18, 0.72);
+  border: 1px solid rgba(143, 227, 236, 0.16);
+  border-radius: 16px;
+  padding: 26px 30px 18px;
+}
+
+.survival-list {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.survival-list > li {
+  margin-bottom: 18px;
+  padding-left: 6px;
+}
+
+.survival-list > li::marker {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  color: #b8f3d1;
+}
+
+.survival-list strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 20px;
+  color: #f1fafc;
+}
+
+.survival-list ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  color: #c6dce2;
+}
+
+.survival-list ul li::marker {
+  color: #8fe3ec;
+}
+
+/* ---------- Video ---------- */
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(143, 227, 236, 0.2);
+  background: #000;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Tableau ---------- */
+.tableau-frame {
+  max-width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+.tableau-frame iframe {
+  display: block;
+  border: 0;
+}
+
+.credit {
+  font-size: 14px;
+  color: #9fbac2;
+}
+
+/* ---------- Play card ---------- */
+.play-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 85% 50%, rgba(255, 143, 214, 0.18), transparent 55%), #050b12;
+  border: 1px solid rgba(255, 143, 214, 0.35);
+}
+
+.play-copy p {
+  margin: 0;
+  max-width: 560px;
+  color: #c6dce2;
+}
+
+.play-copy .eyebrow {
+  color: #ff8fd6;
+  margin-bottom: 8px;
+}
+
+.play-btn {
+  flex-shrink: 0;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #ff8fd6;
+  color: #1a0512;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.play-btn:hover {
+  background: #ffc2e8;
+  color: #1a0512;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid rgba(143, 227, 236, 0.15);
+  background: #000;
+}
+
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #8aa7af;
+}
+
+.footer-links a {
+  margin-left: 18px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .page {
+    padding: 0 16px 60px;
+  }
+  .gauge {
+    display: none;
+  }
+  .hero {
+    padding-top: 60px;
+  }
+  .facts,
+  .creature-grid {
+    grid-template-columns: 1fr;
+  }
+  .zone {
+    padding: 50px 18px 20px;
+  }
+  .zone-depth {
+    left: 18px;
+    top: 18px;
+  }
+  .play-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-links a {
+    margin: 0 16px 0 0;
+  }
+  .survival-card {
+    padding: 22px 18px 12px;
+  }
+}

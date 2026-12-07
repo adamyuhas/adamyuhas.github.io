@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <radialGradient id="tip" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8fd6"/>
+      <stop offset="1" stop-color="#ff8fd6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" fill="#04070a"/>
+  <!-- tail -->
+  <path d="M150 130 C 210 150, 240 200, 290 196 C 330 192, 330 150, 360 150" fill="none" stroke="#33454b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M290 196 C 330 192, 330 150, 360 150" fill="none" stroke="#26353a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="362" cy="150" r="22" fill="url(#tip)"/>
+  <circle cx="362" cy="150" r="5" fill="#ffd7f0"/>
+  <!-- huge mouth -->
+  <path d="M150 130 L 40 54 C 70 110, 60 160, 36 214 Z" fill="#111a1d" stroke="#4a646b" stroke-width="2"/>
+  <path d="M150 130 L 40 54" stroke="#4a646b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 130 L 36 214" stroke="#4a646b" stroke-width="5" stroke-linecap="round"/>
+  <!-- tiny eye at the hinge -->
+  <circle cx="146" cy="118" r="4" fill="#d9f3f5"/>
+  <!-- small fish about to be gulped -->
+  <path d="M20 128 c 8 -6, 16 -6, 22 0 c -6 6, -14 6, -22 0 z" fill="#4f7c84"/>
+  <g fill="#9fd9df" opacity=".5">
+    <circle cx="250" cy="40" r="1.5"/><circle cx="320" cy="80" r="1"/><circle cx="200" cy="230" r="1"/><circle cx="100" cy="30" r="1"/><circle cx="380" cy="230" r="1.5"/>
+  </g>
+</svg>

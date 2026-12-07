@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <radialGradient id="eye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7cd5ff"/>
+      <stop offset="1" stop-color="#7cd5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mantle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a1f2b"/>
+      <stop offset="1" stop-color="#3b0b13"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="#05080d"/>
+  <!-- mantle -->
+  <path d="M200 26 C 236 26, 252 70, 246 110 L 154 110 C 148 70, 164 26, 200 26 Z" fill="url(#mantle)" stroke="#a33a48" stroke-width="2"/>
+  <!-- fins -->
+  <ellipse cx="152" cy="58" rx="22" ry="12" fill="#5c1520" stroke="#a33a48" stroke-width="2" transform="rotate(-25 152 58)"/>
+  <ellipse cx="248" cy="58" rx="22" ry="12" fill="#5c1520" stroke="#a33a48" stroke-width="2" transform="rotate(25 248 58)"/>
+  <!-- webbed cloak -->
+  <path d="M154 108 C 110 150, 70 190, 60 236 C 100 214, 130 230, 150 206 C 160 232, 188 238, 200 214 C 212 238, 240 232, 250 206 C 270 230, 300 214, 340 236 C 330 190, 290 150, 246 108 Z" fill="#4a0f18" stroke="#a33a48" stroke-width="2"/>
+  <!-- web spines -->
+  <g stroke="#e7d6d9" stroke-width="2" stroke-linecap="round" opacity=".8">
+    <path d="M165 124 l-6 6"/><path d="M140 160 l-6 6"/><path d="M110 196 l-6 6"/>
+    <path d="M235 124 l6 6"/><path d="M260 160 l6 6"/><path d="M290 196 l6 6"/>
+    <path d="M190 140 l-4 8"/><path d="M182 180 l-4 8"/><path d="M210 140 l4 8"/><path d="M218 180 l4 8"/>
+  </g>
+  <!-- eyes -->
+  <circle cx="178" cy="102" r="20" fill="url(#eye)"/>
+  <circle cx="222" cy="102" r="20" fill="url(#eye)"/>
+  <circle cx="178" cy="102" r="7" fill="#bff0ff"/>
+  <circle cx="222" cy="102" r="7" fill="#bff0ff"/>
+  <circle cx="178" cy="102" r="3" fill="#05080d"/>
+  <circle cx="222" cy="102" r="3" fill="#05080d"/>
+  <g fill="#9fd9df" opacity=".5">
+    <circle cx="40" cy="60" r="1.5"/><circle cx="350" cy="40" r="1"/><circle cx="70" cy="120" r="1"/><circle cx="330" cy="120" r="1.5"/><circle cx="280" cy="20" r="1"/>
+  </g>
+</svg>

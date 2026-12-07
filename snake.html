@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lure: Snake in the Dark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #d8e9ee;
+      --muted: #84a3ab;
+      --cyan: #8fe3ec;
+      --pink: #ff8fd6;
+      --gold: #ffd36b;
+      --line: rgba(143, 227, 236, 0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: radial-gradient(ellipse at 50% -10%, #0c2a3c 0%, #03070d 55%, #000 100%);
+      background-color: #000;
+      color: var(--ink);
+      font-family: "IBM Plex Mono", "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    a { color: var(--cyan); }
+    .top {
+      width: 100%;
+      max-width: 720px;
+      padding: 14px 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .top a { text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
+    .top a:hover { color: #fff; }
+    .top button {
+      font: inherit;
+      font-size: 12px;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(30px, 6vw, 44px);
+      margin: 8px 0 2px;
+      color: #f1fafc;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    h1 span { color: var(--pink); }
+    .sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; text-align: center; padding: 0 16px; }
+    .hud {
+      width: min(92vw, 560px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: rgba(2, 10, 18, .6);
+      min-width: 0;
+    }
+    .stat small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .stat b { font-size: 18px; font-weight: 500; color: #f1fafc; white-space: nowrap; }
+    .sonar-bar { height: 5px; margin-top: 5px; border-radius: 4px; background: rgba(143,227,236,.15); overflow: hidden; }
+    .sonar-bar i { display: block; height: 100%; width: 100%; background: var(--cyan); }
+    .stage { position: relative; width: min(92vw, 560px); aspect-ratio: 1 / 1; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #000;
+      touch-action: none;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      border-radius: 14px;
+      background: rgba(0, 3, 7, .62);
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 { font-family: "Fraunces", Georgia, serif; font-size: 30px; margin: 0 0 8px; color: #f1fafc; line-height: 1.1; }
+    .overlay p { margin: 4px 0; color: #c3dbe1; font-size: 13px; line-height: 1.6; max-width: 400px; }
+    .legend { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; text-align: left; margin: 12px 0 14px; font-size: 13px; color: #c3dbe1; max-width: 400px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; }
+    .btn {
+      margin-top: 10px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--pink);
+      color: #1a0512;
+      cursor: pointer;
+    }
+    .btn:hover { background: #ffc2e8; }
+    kbd {
+      font: inherit;
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: #e6fbff;
+    }
+    .pad {
+      display: none;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+    .pad button {
+      font: inherit;
+      font-size: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(2, 10, 18, .7);
+      color: var(--ink);
+    }
+    .pad .ping { color: var(--cyan); font-size: 12px; }
+    @media (hover: none) and (pointer: coarse) { .pad { display: grid; } .keys { display: none; } }
+    .foot { margin: 16px 0 24px; color: var(--muted); font-size: 12px; text-align: center; padding: 0 16px; }
+    @media (max-width: 520px) {
+      .stat { padding: 5px 7px; }
+      .stat b { font-size: 14px; }
+      .stat small { font-size: 9px; letter-spacing: .06em; }
+      .overlay { padding: 14px; }
+      .overlay h2 { font-size: 22px; }
+      .overlay p, .legend { font-size: 11.5px; line-height: 1.45; }
+      .legend { margin: 8px 0; gap: 4px 8px; }
+      .dot { width: 10px; height: 10px; margin-top: 3px; }
+      .btn { padding: 9px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="scratch.html">&larr; The Midnight Zone</a>
+    <button id="muteBtn" type="button">Sound: on</button>
+    <a href="index.html">Résumé</a>
+  </div>
+
+  <h1>L<span>u</span>re</h1>
+  <p class="sub">Snake in the dark. You're a gulper eel, and your glow is the only light down here.</p>
+
+  <div class="hud">
+    <div class="stat"><small>Score</small><b id="score">0</b></div>
+    <div class="stat"><small>Depth</small><b id="depth">1,000 m</b></div>
+    <div class="stat"><small>Best</small><b id="best">0</b></div>
+    <div class="stat"><small>Sonar</small><b id="sonarText">Ready</b><div class="sonar-bar"><i id="sonarBar"></i></div></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="600" height="600" aria-label="Lure game board"></canvas>
+
+    <div class="overlay" id="startScreen">
+      <h2>Dive into the dark</h2>
+      <p>Eat glowing plankton to grow and sink deeper. The deeper you go, the smaller your glow gets.</p>
+      <div class="legend">
+        <span class="dot" style="background:#8fe3ec;box-shadow:0 0 8px #8fe3ec"></span><span>Plankton blink on and off. Eat them back to back for a combo.</span>
+        <span class="dot" style="background:#ffd36b;box-shadow:0 0 8px #ffd36b"></span><span>Lanternfish are worth 5 and light up the whole board, but they swim away fast.</span>
+        <span class="dot" style="background:#ff5577;box-shadow:0 0 8px #ff5577"></span><span>Jellyfish drift around and only flash now and then. Don't touch them.</span>
+        <span class="dot" style="background:#d9ffb0;box-shadow:0 0 8px #d9ffb0"></span><span>A light that never blinks is an anglerfish lure. It's a trap.</span>
+      </div>
+      <p class="keys"><kbd>&larr;&uarr;&darr;&rarr;</kbd> or <kbd>WASD</kbd> swim · <kbd>Space</kbd> sonar · <kbd>P</kbd> pause</p>
+      <button class="btn" id="startBtn">Start the dive</button>
+    </div>
+
+    <div class="overlay hidden" id="pauseScreen">
+      <h2>Paused</h2>
+      <p>Press <kbd>P</kbd> or tap below to keep swimming.</p>
+      <button class="btn" id="resumeBtn">Resume</button>
+    </div>
+
+    <div class="overlay hidden" id="overScreen">
+      <h2 id="overTitle">Lights out</h2>
+      <p id="overText"></p>
+      <button class="btn" id="againBtn">Dive again</button>
+    </div>
+  </div>
+
+  <div class="pad" id="pad">
+    <span></span><button data-dir="up" aria-label="Up">&uarr;</button><button class="ping" id="padPing">PING</button>
+    <button data-dir="left" aria-label="Left">&larr;</button><button data-dir="down" aria-label="Down">&darr;</button><button data-dir="right" aria-label="Right">&rarr;</button>
+  </div>
+
+  <p class="foot">Made by Adam Yuhas for IS 201 · Swipe on the board to steer, tap it to ping</p>
+
+<script>
+(function () {
+  'use strict';
+
+  // ================= Setup =================
+  var GRID = 22;
+  var canvas = document.getElementById('game');
+  var ctx = canvas.getContext('2d');
+  var dark = document.createElement('canvas');
+  var dctx = dark.getContext('2d');
+  var SIZE = 600, C = SIZE / GRID;
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var px = Math.round(canvas.getBoundingClientRect().width * dpr) || 600;
+    canvas.width = canvas.height = dark.width = dark.height = px;
+    SIZE = px;
+    C = SIZE / GRID;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var scoreEl = $('score'), depthEl = $('depth'), bestEl = $('best');
+  var sonarText = $('sonarText'), sonarBar = $('sonarBar');
+  var startScreen = $('startScreen'), pauseScreen = $('pauseScreen'), overScreen = $('overScreen');
+
+  var best = 0;
+  try { best = parseInt(localStorage.getItem('lure-best') || '0', 10) || 0; } catch (e) { best = 0; }
+  bestEl.textContent = best;
+  function saveBest() { try { localStorage.setItem('lure-best', String(best)); } catch (e) {} }
+
+  var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  var DIR_LIST = ['up', 'down', 'left', 'right'];
+  var ZONES = [
+    { d: 1000, name: 'The Midnight Zone', note: 'No sunlight from here down' },
+    { d: 4000, name: 'The Abyss', note: 'Near freezing. Your glow is fading' },
+    { d: 6000, name: 'The Trenches', note: 'The hadal zone' },
+    { d: 10935, name: 'Challenger Deep', note: 'The deepest point in the ocean' }
+  ];
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  // ================= Sound (tiny synth, no files) =================
+  var audio = null, muted = false;
+  try { muted = localStorage.getItem('lure-muted') === '1'; } catch (e) {}
+  $('muteBtn').textContent = muted ? 'Sound: off' : 'Sound: on';
+  function initAudio() {
+    if (audio) return;
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!audio || muted) return;
+    var t0 = audio.currentTime + (delay || 0);
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(audio.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  var sfx = {
+    eat: function (combo) { tone(420 + combo * 90, 0.09, 'triangle', 0.13, 700 + combo * 120); },
+    lantern: function () { [660, 880, 1320].forEach(function (f, i) { tone(f, 0.18, 'sine', 0.1, null, i * 0.07); }); },
+    ping: function () { tone(1400, 0.5, 'sine', 0.09, 500); tone(1400, 0.4, 'sine', 0.035, 500, 0.32); },
+    die: function () { tone(180, 0.6, 'sawtooth', 0.12, 40); },
+    zone: function () { tone(220, 0.9, 'sine', 0.1, 110); tone(330, 0.9, 'sine', 0.06, 165, 0.05); }
+  };
+  $('muteBtn').addEventListener('click', function () {
+    muted = !muted;
+    this.textContent = muted ? 'Sound: off' : 'Sound: on';
+    try { localStorage.setItem('lure-muted', muted ? '1' : '0'); } catch (e) {}
+    this.blur();
+  });
+
+  // ================= State =================
+  var state = 'ready', moving = false;
+  var eel, prevEel, dir, queue, plankton, lantern, jellies, anglers;
+  var score, bites, depth, tickMs, acc, last, sonar, sonarPing;
+  var particles, floaters, flash, shake, combo, lastEat, zoneIdx, banner, jaw, headAngle, clock;
+  var SONAR_COOLDOWN = 8000;
+
+  function reset() {
+    var y = Math.floor(GRID / 2);
+    eel = [[6, y], [5, y], [4, y], [3, y]];
+    prevEel = eel.map(function (s) { return s.slice(); });
+    dir = 'right';
+    queue = [];
+    plankton = []; jellies = []; anglers = []; lantern = null;
+    particles = []; floaters = [];
+    score = 0; bites = 0; depth = 1000;
+    tickMs = 145; acc = 0;
+    sonar = SONAR_COOLDOWN; sonarPing = null;
+    flash = 0; shake = 0; combo = 0; lastEat = -1e9;
+    zoneIdx = 0; banner = null; jaw = 0.3; headAngle = 0; clock = 0;
+    for (var i = 0; i < 3; i++) spawnPlankton();
+    updateHud();
+  }
+
+  // ---------- Occupancy ----------
+  function anglerCells(a) {
+    var lx = a.face > 0 ? a.x + 2 : a.x - 1;
+    return [[a.x, a.y], [a.x + 1, a.y], [a.x, a.y + 1], [a.x + 1, a.y + 1], [lx, a.y - 1]];
+  }
+  function hitAt(x, y, opts) {
+    opts = opts || {};
+    var i, j;
+    if (!opts.skipEel) for (i = 0; i < eel.length; i++) if (eel[i][0] === x && eel[i][1] === y) return 'eel';
+    for (i = 0; i < plankton.length; i++) if (plankton[i].x === x && plankton[i].y === y) return 'plankton';
+    for (i = 0; i < jellies.length; i++) if (jellies[i].x === x && jellies[i].y === y) return 'jelly';
+    for (i = 0; i < anglers.length; i++) {
+      var cells = anglerCells(anglers[i]);
+      for (j = 0; j < cells.length; j++) if (cells[j][0] === x && cells[j][1] === y) return 'angler';
+    }
+    if (lantern && lantern.x === x && lantern.y === y) return 'lantern';
+    return null;
+  }
+  function inBounds(x, y) { return x >= 0 && y >= 0 && x < GRID && y < GRID; }
+  function farFromHead(x, y, d) { var h = eel[0]; return Math.abs(x - h[0]) + Math.abs(y - h[1]) >= d; }
+  function aheadOfHead(x, y, n) {
+    var h = eel[0], v = DIRS[dir];
+    for (var k = 1; k <= n; k++) if (x === h[0] + v[0] * k && y === h[1] + v[1] * k) return true;
+    return false;
+  }
+  function freeCell(minDist) {
+    for (var t = 0; t < 600; t++) {
+      var x = Math.floor(Math.random() * GRID), y = Math.floor(Math.random() * GRID);
+      if (hitAt(x, y)) continue;
+      if (!farFromHead(x, y, minDist || 2)) continue;
+      return { x: x, y: y };
+    }
+    return null;
+  }
+
+  // ---------- Spawning ----------
+  function spawnPlankton() {
+    var c = freeCell(3);
+    if (c) { c.phase = rand(0, 6.28); c.speed = rand(1.4, 2.8); c.born = clock; plankton.push(c); }
+  }
+  function spawnJelly() {
+    var c = freeCell(7);
+    if (!c || aheadOfHead(c.x, c.y, 5)) return;
+    c.px = c.x; c.py = c.y; c.phase = rand(0, 6.28); c.born = clock; c.moveEvery = Math.floor(rand(7, 11)); c.tick = 0;
+    jellies.push(c);
+  }
+  function spawnLantern() {
+    var c = freeCell(6);
+    if (!c) return;
+    c.px = c.x; c.py = c.y; c.life = 8000; c.face = 1; c.tick = 0;
+    lantern = c;
+  }
+  function spawnAngler() {
+    for (var t = 0; t < 200; t++) {
+      var a = { x: Math.floor(rand(1, GRID - 3)), y: Math.floor(rand(2, GRID - 2)), face: Math.random() < 0.5 ? 1 : -1 };
+      var cells = anglerCells(a), ok = true;
+      for (var j = 0; j < cells.length; j++) {
+        var cx = cells[j][0], cy = cells[j][1];
+        if (!inBounds(cx, cy) || hitAt(cx, cy) || !farFromHead(cx, cy, 7) || aheadOfHead(cx, cy, 6)) { ok = false; break; }
+      }
+      if (ok) { a.born = clock; a.life = 20000; anglers.push(a); return; }
+    }
+  }
+
+  function lightRadius() { return Math.max(2.5, 6.2 - (depth - 1000) / 1400); }
+
+  function updateHud() {
+    scoreEl.textContent = score;
+    depthEl.textContent = depth.toLocaleString('en-US') + ' m';
+    bestEl.textContent = best;
+  }
+
+  // ================= Input =================
+  function pushDir(d) {
+    var lastDir = queue.length ? queue[queue.length - 1] : dir;
+    var a = DIRS[d], b = DIRS[lastDir];
+    if (!moving) {
+      // first move can go any way except straight back into the body
+      if (a[0] === -DIRS[dir][0] && a[1] === -DIRS[dir][1]) return;
+      dir = d; queue = []; moving = true; acc = 0; return;
+    }
+    if (a[0] === -b[0] && a[1] === -b[1]) return;
+    if (d === lastDir) return;
+    if (queue.length < 3) queue.push(d);
+  }
+  function ping() {
+    if (state !== 'play' || sonar < SONAR_COOLDOWN) return;
+    sonar = 0;
+    var h = eel[0];
+    sonarPing = { x: h[0] + 0.5, y: h[1] + 0.5, t: 0 };
+    sfx.ping();
+  }
+  var KEYMAP = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (KEYMAP[k]) {
+      e.preventDefault();
+      if (state === 'ready') start();
+      if (state === 'play') pushDir(KEYMAP[k]);
+      return;
+    }
+    if (k === ' ') { e.preventDefault(); if (state === 'play') ping(); else if (state === 'ready' || state === 'over') start(); return; }
+    if (k === 'p' || k === 'P' || k === 'Escape') { togglePause(); return; }
+    if (k === 'm' || k === 'M') { $('muteBtn').click(); return; }
+    if (k === 'Enter' && (state === 'ready' || state === 'over')) start();
+  });
+  var touchStart = null;
+  canvas.addEventListener('touchstart', function (e) {
+    var t = e.changedTouches[0];
+    touchStart = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  canvas.addEventListener('touchend', function (e) {
+    if (!touchStart || state !== 'play') { touchStart = null; return; }
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 18 && Math.abs(dy) < 18) { ping(); return; }
+    if (Math.abs(dx) > Math.abs(dy)) pushDir(dx > 0 ? 'right' : 'left');
+    else pushDir(dy > 0 ? 'down' : 'up');
+  }, { passive: true });
+  Array.prototype.forEach.call(document.querySelectorAll('.pad [data-dir]'), function (b) {
+    b.addEventListener('click', function () {
+      if (state === 'ready' || state === 'over') start();
+      pushDir(b.getAttribute('data-dir'));
+    });
+  });
+  $('padPing').addEventListener('click', ping);
+  $('startBtn').addEventListener('click', start);
+  $('againBtn').addEventListener('click', start);
+  $('resumeBtn').addEventListener('click', togglePause);
+  window.addEventListener('blur', function () { if (state === 'play' && moving) togglePause(); });
+
+  function start() {
+    initAudio();
+    if (audio && audio.state === 'suspended') audio.resume();
+    reset();
+    state = 'play';
+    moving = false;
+    banner = { name: ZONES[0].name, note: ZONES[0].note, t: 0 };
+    startScreen.classList.add('hidden');
+    overScreen.classList.add('hidden');
+    pauseScreen.classList.add('hidden');
+  }
+  function togglePause() {
+    if (state === 'play') { state = 'paused'; pauseScreen.classList.remove('hidden'); }
+    else if (state === 'paused') { state = 'play'; pauseScreen.classList.add('hidden'); }
+  }
+
+  // ================= Game logic =================
+  function step() {
+    prevEel = eel.map(function (s) { return s.slice(); });
+    if (queue.length) dir = queue.shift();
+    var v = DIRS[dir], head = eel[0];
+    var nx = head[0] + v[0], ny = head[1] + v[1];
+
+    if (!inBounds(nx, ny)) return die('You swam into the trench wall.');
+    for (var i = 0; i < eel.length - 1; i++) {
+      if (eel[i][0] === nx && eel[i][1] === ny) return die('You tied yourself in a knot.');
+    }
+    var thing = hitAt(nx, ny, { skipEel: true });
+    if (thing === 'jelly') return die('A jellyfish stung you.');
+    if (thing === 'angler') return die('You fell for an anglerfish lure.');
+
+    eel.unshift([nx, ny]);
+    var grew = false;
+
+    if (thing === 'plankton') {
+      for (i = 0; i < plankton.length; i++) if (plankton[i].x === nx && plankton[i].y === ny) { plankton.splice(i, 1); break; }
+      eat(nx, ny, 1, 100, '#8fe3ec');
+      grew = true;
+      spawnPlankton();
+      if (plankton.length < Math.min(6, 3 + Math.floor(bites / 15))) spawnPlankton();
+      if (bites >= 6 && bites % 5 === 0 && jellies.length < 2 + Math.floor(bites / 12)) spawnJelly();
+      if (bites % 8 === 0 && !lantern) spawnLantern();
+      if (bites >= 12 && anglers.length < (depth >= 4000 ? 2 : 1) && Math.random() < 0.3) spawnAngler();
+    } else if (thing === 'lantern') {
+      eat(nx, ny, 5, 400, '#ffd36b');
+      lantern = null;
+      grew = true;
+      flash = 1;
+      sfx.lantern();
+    }
+    if (!grew) eel.pop();
+
+    // world moves after the eel
+    moveJellies();
+    moveLantern();
+
+    tickMs = Math.max(68, 145 - bites * 1.5);
+    if (score > best) { best = score; saveBest(); }
+    updateHud();
+  }
+
+  function eat(x, y, base, meters, color) {
+    combo = (clock - lastEat < 2800) ? Math.min(combo + 1, 5) : 1;
+    lastEat = clock;
+    var pts = base * combo;
+    score += pts;
+    bites += 1;
+    depth += meters;
+    jaw = 0;
+    burst(x, y, color, 12 + combo * 3);
+    floaters.push({ x: x + 0.5, y: y + 0.2, text: '+' + pts + (combo > 1 ? '  x' + combo : ''), t: 0, color: color });
+    if (base === 1) sfx.eat(combo);
+    var next = ZONES[zoneIdx + 1];
+    if (next && depth >= next.d) {
+      zoneIdx += 1;
+      banner = { name: next.name, note: next.note, t: 0 };
+      sfx.zone();
+    }
+  }
+
+  function moveJellies() {
+    jellies.forEach(function (j) {
+      j.px = j.x; j.py = j.y;
+      j.tick += 1;
+      if (j.tick < j.moveEvery) return;
+      j.tick = 0;
+      var opts = DIR_LIST.slice().sort(function () { return Math.random() - 0.5; });
+      for (var k = 0; k < opts.length; k++) {
+        var v = DIRS[opts[k]], tx = j.x + v[0], ty = j.y + v[1];
+        if (!inBounds(tx, ty) || hitAt(tx, ty)) continue;
+        if (Math.abs(tx - eel[0][0]) + Math.abs(ty - eel[0][1]) < 2) continue; // never drift into the head
+        j.x = tx; j.y = ty; return;
+      }
+    });
+  }
+
+  function moveLantern() {
+    if (!lantern) return;
+    lantern.px = lantern.x; lantern.py = lantern.y;
+    lantern.tick += 1;
+    if (lantern.tick % 3 !== 0) return;
+    // swim away from the eel when it gets close
+    var h = eel[0], pick = null, bestScore = -1e9;
+    DIR_LIST.forEach(function (d) {
+      var v = DIRS[d], tx = lantern.x + v[0], ty = lantern.y + v[1];
+      if (!inBounds(tx, ty) || hitAt(tx, ty)) return;
+      var dist = Math.abs(tx - h[0]) + Math.abs(ty - h[1]);
+      var s = dist + Math.random() * 3;
+      if (s > bestScore) { bestScore = s; pick = [tx, ty, v[0]]; }
+    });
+    if (pick) { lantern.x = pick[0]; lantern.y = pick[1]; if (pick[2]) lantern.face = pick[2]; }
+  }
+
+  function die(cause) {
+    state = 'over';
+    moving = false;
+    shake = 1;
+    sfx.die();
+    var h = eel[0];
+    burst(h[0], h[1], '#ff8fd6', 34);
+    var record = score >= best && score > 0;
+    $('overTitle').textContent = record ? 'New record' : 'Lights out';
+    var zone = ZONES[zoneIdx].name;
+    $('overText').textContent = cause + ' You made it to ' + depth.toLocaleString('en-US') + ' m in ' + zone + ' with ' + score + ' points.';
+    setTimeout(function () { if (state === 'over') overScreen.classList.remove('hidden'); }, 750);
+  }
+
+  function burst(cx, cy, color, n) {
+    for (var i = 0; i < n; i++) {
+      var a = rand(0, 6.28), s = rand(0.6, 2.8);
+      particles.push({ x: cx + 0.5, y: cy + 0.5, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color: color, r: rand(0.05, 0.11) });
+    }
+  }
+
+  // ================= Drawing =================
+  var snow = [];
+  for (var s = 0; s < 80; s++) snow.push({ x: Math.random(), y: Math.random(), r: rand(0.3, 1.6), v: rand(0.002, 0.008), drift: rand(0, 6.28) });
+
+  function glow(g, x, y, r, color, alpha) {
+    g.save();
+    g.globalAlpha = alpha;
+    var rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, color);
+    rg.addColorStop(0.3, color);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  function drawWater(t) {
+    var deep = Math.min(1, (depth - 1000) / 7000);
+    var g = ctx.createLinearGradient(0, 0, 0, SIZE);
+    g.addColorStop(0, 'rgb(' + Math.round(14 - 10 * deep) + ',' + Math.round(48 - 34 * deep) + ',' + Math.round(66 - 44 * deep) + ')');
+    g.addColorStop(1, 'rgb(' + Math.round(3 - 2 * deep) + ',' + Math.round(12 - 8 * deep) + ',' + Math.round(20 - 12 * deep) + ')');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    // seafloor rocks along the bottom edge
+    ctx.fillStyle = 'rgba(30, 48, 56, 0.9)';
+    ctx.beginPath();
+    ctx.moveTo(0, SIZE);
+    for (var i = 0; i <= 12; i++) ctx.lineTo(i / 12 * SIZE, SIZE - C * (0.25 + 0.25 * Math.sin(i * 1.7)));
+    ctx.lineTo(SIZE, SIZE);
+    ctx.fill();
+    // marine snow
+    ctx.fillStyle = 'rgba(200, 236, 242, 0.45)';
+    snow.forEach(function (p) {
+      p.y += p.v * 0.25; if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+      var x = (p.x + Math.sin(t / 2000 + p.drift) * 0.004) * SIZE;
+      ctx.beginPath(); ctx.arc(x, p.y * SIZE, p.r * SIZE / 600, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawPlankton(p, t) {
+    var cx = (p.x + 0.5) * C, cy = (p.y + 0.5) * C;
+    var on = 0.55 + 0.45 * Math.sin(t / 1000 * p.speed * 2 + p.phase);
+    var pop = Math.min(1, (clock - p.born) / 300);
+    glow(ctx, cx, cy, C * 0.75 * pop, 'rgba(143,227,236,0.55)', on);
+    ctx.save();
+    ctx.translate(cx, cy + Math.sin(t / 400 + p.phase) * C * 0.05);
+    ctx.scale(pop, pop);
+    ctx.strokeStyle = 'rgba(200, 248, 252, ' + (0.5 + on * 0.5) + ')';
+    ctx.lineWidth = Math.max(1, C * 0.035);
+    ctx.beginPath();
+    ctx.moveTo(-C * 0.05, -C * 0.06); ctx.quadraticCurveTo(-C * 0.2, -C * 0.28, -C * 0.34, -C * 0.18);
+    ctx.moveTo(C * 0.05, -C * 0.06); ctx.quadraticCurveTo(C * 0.2, -C * 0.28, C * 0.34, -C * 0.18);
+    ctx.stroke();
+    ctx.fillStyle = '#e9fdff';
+    ctx.beginPath(); ctx.ellipse(0, 0, C * 0.1, C * 0.15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(143,227,236,0.9)';
+    ctx.beginPath(); ctx.ellipse(0, C * 0.17, C * 0.04, C * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLantern(l, a, t) {
+    var x = (lerp(l.px, l.x, a) + 0.5) * C, y = (lerp(l.py, l.y, a) + 0.5) * C;
+    var fade = Math.min(1, l.life / 1500);
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.translate(x, y);
+    ctx.scale(l.face, 1);
+    glow(ctx, 0, 0, C * 1.1, 'rgba(255,211,107,0.35)', 0.8);
+    var wag = Math.sin(t / 90) * C * 0.08;
+    ctx.fillStyle = '#e8c35a';
+    ctx.beginPath();
+    ctx.moveTo(-C * 0.32, 0);
+    ctx.lineTo(-C * 0.55, -C * 0.2 + wag);
+    ctx.lineTo(-C * 0.55, C * 0.2 + wag);
+    ctx.closePath(); ctx.fill();
+    var bg = ctx.createLinearGradient(0, -C * 0.22, 0, C * 0.22);
+    bg.addColorStop(0, '#fff1c2'); bg.addColorStop(1, '#c9932c');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.ellipse(0, 0, C * 0.42, C * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1a1200';
+    ctx.beginPath(); ctx.arc(C * 0.24, -C * 0.04, C * 0.065, 0, Math.PI * 2); ctx.fill();
+    for (var k = 0; k < 4; k++) glow(ctx, -C * 0.2 + k * C * 0.13, C * 0.12, C * 0.07, '#9ff3ff', 1);
+    ctx.restore();
+  }
+
+  function drawJelly(j, a, t) {
+    var x = (lerp(j.px, j.x, a) + 0.5) * C, y = (lerp(j.py, j.y, a) + 0.5) * C;
+    var bob = Math.sin(t / 500 + j.phase) * C * 0.07;
+    var squish = 1 + Math.sin(t / 300 + j.phase) * 0.06;
+    var pop = Math.min(1, (clock - j.born) / 600);
+    ctx.save();
+    ctx.globalAlpha = pop;
+    ctx.translate(x, y + bob);
+    ctx.strokeStyle = 'rgba(255, 150, 175, 0.7)';
+    ctx.lineWidth = Math.max(1, C * 0.04);
+    for (var k = -2; k <= 2; k++) {
+      ctx.beginPath();
+      ctx.moveTo(k * C * 0.1, 0);
+      ctx.bezierCurveTo(k * C * 0.1 + Math.sin(t / 260 + k) * C * 0.12, C * 0.2, k * C * 0.08 - Math.sin(t / 300 + k) * C * 0.1, C * 0.36, k * C * 0.09, C * 0.5);
+      ctx.stroke();
+    }
+    var bg = ctx.createRadialGradient(0, -C * 0.12, 0, 0, -C * 0.05, C * 0.38);
+    bg.addColorStop(0, 'rgba(255, 190, 205, 0.95)');
+    bg.addColorStop(1, 'rgba(255, 70, 110, 0.55)');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, C * 0.36 * squish, C * 0.34 / squish, 0, Math.PI, 0);
+    for (var s = 0; s <= 6; s++) {
+      var sx = C * 0.36 * squish - s * (C * 0.72 * squish / 6);
+      ctx.quadraticCurveTo(sx + C * 0.03, C * 0.1, sx - C * 0.06 * squish, 0);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 230, 236, 0.6)';
+    ctx.beginPath(); ctx.ellipse(-C * 0.1, -C * 0.16, C * 0.08, C * 0.05, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function anglerAlpha(an) {
+    var age = clock - an.born;
+    return Math.min(1, age / 800, an.life / 1000);
+  }
+  function drawAngler(an, t) {
+    var cx = (an.x + 1) * C, cy = (an.y + 1) * C;
+    var cells = anglerCells(an), lure = cells[4];
+    var lx = (lure[0] + 0.5) * C, ly = (lure[1] + 0.5) * C + Math.sin(t / 600) * C * 0.06;
+    ctx.save();
+    ctx.globalAlpha = anglerAlpha(an);
+    // stalk
+    ctx.strokeStyle = '#4f6a70';
+    ctx.lineWidth = Math.max(1.5, C * 0.07);
+    ctx.beginPath();
+    ctx.moveTo(cx + an.face * C * 0.1, cy - C * 0.75);
+    ctx.quadraticCurveTo(cx + an.face * C * 0.5, cy - C * 1.6, lx, ly);
+    ctx.stroke();
+    // body
+    ctx.translate(cx, cy);
+    ctx.scale(an.face, 1);
+    var bg = ctx.createRadialGradient(-C * 0.2, -C * 0.3, 0, 0, 0, C);
+    bg.addColorStop(0, '#3a4d52'); bg.addColorStop(1, '#0c1214');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.moveTo(-C * 0.95, 0);
+    ctx.bezierCurveTo(-C * 0.9, -C * 0.9, C * 0.6, -C * 1.0, C * 0.92, -C * 0.1);
+    ctx.lineTo(C * 0.2, C * 0.12);
+    ctx.lineTo(C * 0.9, C * 0.35);
+    ctx.bezierCurveTo(C * 0.5, C * 0.95, -C * 0.7, C * 0.9, -C * 0.95, 0);
+    ctx.fill();
+    ctx.fillStyle = '#0c1214';
+    ctx.beginPath(); ctx.moveTo(-C * 0.9, 0); ctx.lineTo(-C * 1.3, -C * 0.45); ctx.lineTo(-C * 1.3, C * 0.45); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#eef6f7';
+    for (var k = 0; k < 5; k++) {
+      var tx = C * 0.3 + k * C * 0.13;
+      ctx.beginPath(); ctx.moveTo(tx, -C * 0.08 + k * C * 0.0); ctx.lineTo(tx + C * 0.05, C * 0.12); ctx.lineTo(tx + C * 0.1, -C * 0.06); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(tx, C * 0.33); ctx.lineTo(tx + C * 0.05, C * 0.16); ctx.lineTo(tx + C * 0.1, C * 0.35); ctx.fill();
+    }
+    ctx.fillStyle = '#c9f0f3';
+    ctx.beginPath(); ctx.arc(C * 0.35, -C * 0.42, C * 0.09, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#05080a';
+    ctx.beginPath(); ctx.arc(C * 0.37, -C * 0.42, C * 0.045, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // lure (drawn unflipped)
+    ctx.save();
+    ctx.globalAlpha = anglerAlpha(an);
+    glow(ctx, lx, ly, C * 0.8, 'rgba(217,255,176,0.6)', 0.9);
+    ctx.fillStyle = '#f4ffe6';
+    ctx.beginPath(); ctx.arc(lx, ly, C * 0.13, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function eelPoints(a) {
+    return eel.map(function (seg, i) {
+      var p = prevEel[i] || prevEel[prevEel.length - 1];
+      return [(lerp(p[0], seg[0], a) + 0.5) * C, (lerp(p[1], seg[1], a) + 0.5) * C];
+    });
+  }
+
+  function drawEel(pts, t) {
+    var n = pts.length;
+    // tail whip with glowing tip
+    var tl = pts[n - 1], pv = pts[n - 2] || [tl[0] - C, tl[1]];
+    var dx = tl[0] - pv[0], dy = tl[1] - pv[1], len = Math.hypot(dx, dy) || 1;
+    dx /= len; dy /= len;
+    var wave = Math.sin(t / 160) * C * 0.25;
+    var tipX = tl[0] + dx * C * 0.9 - dy * wave, tipY = tl[1] + dy * C * 0.9 + dx * wave;
+    ctx.strokeStyle = '#2a3e44';
+    ctx.lineWidth = Math.max(1.5, C * 0.08);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(tl[0], tl[1]);
+    ctx.quadraticCurveTo(tl[0] + dx * C * 0.5 + dy * wave * 0.5, tl[1] + dy * C * 0.5 - dx * wave * 0.5, tipX, tipY);
+    ctx.stroke();
+    glow(ctx, tipX, tipY, C * 0.5, 'rgba(255,143,214,0.7)', 0.75 + 0.25 * Math.sin(t / 200));
+    ctx.fillStyle = '#ffd7f0';
+    ctx.beginPath(); ctx.arc(tipX, tipY, C * 0.07, 0, Math.PI * 2); ctx.fill();
+
+    // body: thick tapered strokes, dark belly, lighter back
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (var i = n - 1; i > 0; i--) {
+      var f = i / (n - 1);
+      ctx.strokeStyle = 'rgb(' + Math.round(40 - f * 14) + ',' + Math.round(70 - f * 26) + ',' + Math.round(78 - f * 26) + ')';
+      ctx.lineWidth = C * (0.7 - f * 0.42);
+      ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[i - 1][0], pts[i - 1][1]); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(143, 227, 236, 0.22)';
+    ctx.lineWidth = Math.max(1, C * 0.08);
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (i = 1; i < n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+
+    // head and the big gulper jaw
+    var target = Math.atan2(DIRS[dir][1], DIRS[dir][0]);
+    var diff = Math.atan2(Math.sin(target - headAngle), Math.cos(target - headAngle));
+    headAngle += diff * 0.35;
+    var h = pts[0];
+    ctx.save();
+    ctx.translate(h[0], h[1]);
+    ctx.rotate(headAngle);
+    var open = 0.12 + jaw * 0.55;
+    ctx.fillStyle = '#0d1618';
+    ctx.beginPath(); ctx.moveTo(-C * 0.15, 0); ctx.lineTo(C * 0.7, -C * open); ctx.lineTo(C * 0.7, C * open); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3f646d';
+    ctx.beginPath(); ctx.moveTo(-C * 0.3, -C * 0.06); ctx.lineTo(C * 0.75, -C * open - C * 0.06); ctx.lineTo(C * 0.72, -C * open + C * 0.02); ctx.lineTo(-C * 0.1, C * 0.02); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-C * 0.3, C * 0.06); ctx.lineTo(C * 0.75, C * open + C * 0.06); ctx.lineTo(C * 0.72, C * open - C * 0.02); ctx.lineTo(-C * 0.1, -C * 0.02); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(-C * 0.12, 0, C * 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e3f7f9';
+    ctx.beginPath(); ctx.arc(-C * 0.02, -C * 0.13, C * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function cut(x, y, r, strength) {
+    var g = dctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,' + strength + ')');
+    g.addColorStop(0.6, 'rgba(0,0,0,' + strength * 0.9 + ')');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    dctx.fillStyle = g;
+    dctx.beginPath(); dctx.arc(x, y, r, 0, Math.PI * 2); dctx.fill();
+  }
+
+  function drawDarkness(pts, a, t) {
+    dctx.globalCompositeOperation = 'source-over';
+    dctx.clearRect(0, 0, SIZE, SIZE);
+    dctx.fillStyle = 'rgba(0, 1, 3, 0.97)';
+    dctx.fillRect(0, 0, SIZE, SIZE);
+    dctx.globalCompositeOperation = 'destination-out';
+
+    var R = lightRadius() * C * (1 + Math.sin(t / 90) * 0.015);
+    cut(pts[0][0], pts[0][1], R, 1);
+    // a little light along the body so you can see where your tail is
+    for (var i = 1; i < pts.length; i += 2) cut(pts[i][0], pts[i][1], C * 0.9, 0.35);
+    var tl = pts[pts.length - 1];
+    cut(tl[0], tl[1], C * 1.4, 0.55);
+
+    plankton.forEach(function (p) {
+      var on = Math.sin(t / 1000 * p.speed * 2 + p.phase);
+      if (on > 0.2) cut((p.x + 0.5) * C, (p.y + 0.5) * C, C * 0.95, (on - 0.2) * 1.25);
+    });
+    if (lantern) cut((lerp(lantern.px, lantern.x, a) + 0.5) * C, (lerp(lantern.py, lantern.y, a) + 0.5) * C, C * 1.8, Math.min(1, lantern.life / 1500));
+    jellies.forEach(function (j) {
+      var pulse = Math.sin(t / 650 + j.phase);
+      if (pulse > 0.75) cut((lerp(j.px, j.x, a) + 0.5) * C, (lerp(j.py, j.y, a) + 0.5) * C, C * 1.2, (pulse - 0.75) * 4);
+    });
+    anglers.forEach(function (an) {
+      var lure = anglerCells(an)[4];
+      cut((lure[0] + 0.5) * C, (lure[1] + 0.5) * C, C * 1.0, 0.85 * anglerAlpha(an));
+    });
+    if (sonarPing) {
+      var p = sonarPing.t / 1500;
+      dctx.fillStyle = 'rgba(0,0,0,' + Math.max(0, 1 - p) * 0.9 + ')';
+      dctx.beginPath(); dctx.arc(sonarPing.x * C, sonarPing.y * C, p * SIZE * 1.5, 0, Math.PI * 2); dctx.fill();
+    }
+    if (flash > 0) { dctx.fillStyle = 'rgba(0,0,0,' + flash * 0.9 + ')'; dctx.fillRect(0, 0, SIZE, SIZE); }
+    ctx.drawImage(dark, 0, 0);
+
+    // soft cyan light from the eel's glow
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    glow(ctx, pts[0][0], pts[0][1], R, 'rgba(70, 170, 190, 0.10)', 1);
+    ctx.restore();
+
+    if (sonarPing) {
+      var p2 = sonarPing.t / 1500;
+      ctx.strokeStyle = 'rgba(143, 227, 236,' + Math.max(0, 0.8 - p2 * 0.8) + ')';
+      ctx.lineWidth = Math.max(1.5, SIZE / 300);
+      ctx.beginPath(); ctx.arc(sonarPing.x * C, sonarPing.y * C, p2 * SIZE * 1.5, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  function drawOverlayText(t) {
+    ctx.textAlign = 'center';
+    floaters.forEach(function (f) {
+      ctx.globalAlpha = Math.max(0, 1 - f.t / 900);
+      ctx.fillStyle = f.color;
+      ctx.font = '500 ' + Math.round(C * 0.6) + 'px "IBM Plex Mono", monospace';
+      ctx.fillText(f.text, f.x * C, f.y * C - f.t / 900 * C * 1.2);
+    });
+    ctx.globalAlpha = 1;
+    if (banner) {
+      var k = banner.t < 400 ? banner.t / 400 : banner.t > 2600 ? Math.max(0, 1 - (banner.t - 2600) / 500) : 1;
+      ctx.globalAlpha = k;
+      ctx.fillStyle = 'rgba(0, 4, 8, 0.6)';
+      ctx.fillRect(0, SIZE * 0.08, SIZE, C * 2.4);
+      ctx.fillStyle = '#f1fafc';
+      ctx.font = '800 ' + Math.round(C * 1.0) + 'px Fraunces, Georgia, serif';
+      ctx.fillText(banner.name, SIZE / 2, SIZE * 0.08 + C * 1.25);
+      ctx.fillStyle = '#8fe3ec';
+      ctx.font = Math.round(C * 0.5) + 'px "IBM Plex Mono", monospace';
+      ctx.fillText(banner.note, SIZE / 2, SIZE * 0.08 + C * 2.0);
+      ctx.globalAlpha = 1;
+    }
+    if (state === 'play' && !moving) {
+      ctx.fillStyle = 'rgba(230, 251, 255, ' + (0.65 + 0.35 * Math.sin(t / 300)) + ')';
+      ctx.font = '500 ' + Math.round(C * 0.55) + 'px "IBM Plex Mono", monospace';
+      ctx.fillText('Pick a direction to start swimming', SIZE / 2, SIZE * 0.82);
+    }
+    if (combo > 1 && clock - lastEat < 2800 && state === 'play') {
+      var left = 1 - (clock - lastEat) / 2800;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffd36b';
+      ctx.font = '500 ' + Math.round(C * 0.5) + 'px "IBM Plex Mono", monospace';
+      ctx.fillText('Combo x' + combo, C * 0.5, SIZE - C * 0.9);
+      ctx.fillRect(C * 0.5, SIZE - C * 0.6, C * 4 * left, Math.max(2, C * 0.12));
+    }
+    ctx.textAlign = 'left';
+  }
+
+  // ================= Main loop =================
+  function frame(now) {
+    if (last === undefined) last = now;
+    var dt = Math.min(100, now - last);
+    last = now;
+
+    if (state === 'play') {
+      clock += dt;
+      if (moving) {
+        acc += dt;
+        while (acc >= tickMs && state === 'play') { acc -= tickMs; step(); }
+      }
+      if (sonar < SONAR_COOLDOWN) sonar = Math.min(SONAR_COOLDOWN, sonar + dt);
+      if (lantern) { lantern.life -= dt; if (lantern.life <= 0) lantern = null; }
+      anglers.forEach(function (an) { an.life -= dt; });
+      anglers = anglers.filter(function (an) { return an.life > 0; });
+    }
+    var a = (state === 'play' && moving) ? Math.min(1, acc / tickMs) : 1;
+
+    // jaw opens when food is right in front of the eel
+    if (state === 'play') {
+      var hd = eel[0], v = DIRS[dir], near = false;
+      for (var k = 1; k <= 2; k++) { var th = hitAt(hd[0] + v[0] * k, hd[1] + v[1] * k, { skipEel: true }); if (th === 'plankton' || th === 'lantern') near = true; }
+      jaw += ((near ? 1 : 0.15) - jaw) * Math.min(1, dt / 90);
+    }
+    if (sonarPing) { sonarPing.t += dt; if (sonarPing.t > 1500) sonarPing = null; }
+    if (banner) { banner.t += dt; if (banner.t > 3100) banner = null; }
+    flash = Math.max(0, flash - dt / 1100);
+    shake = Math.max(0, shake - dt / 500);
+    particles.forEach(function (p) { p.x += p.vx * dt / 450; p.y += p.vy * dt / 450; p.vx *= 0.97; p.vy *= 0.97; p.life -= dt / 800; });
+    particles = particles.filter(function (p) { return p.life > 0; });
+    floaters.forEach(function (f) { f.t += dt; });
+    floaters = floaters.filter(function (f) { return f.t < 900; });
+
+    sonarBar.style.width = (sonar / SONAR_COOLDOWN * 100) + '%';
+    sonarText.textContent = sonar >= SONAR_COOLDOWN ? 'Ready' : Math.ceil((SONAR_COOLDOWN - sonar) / 1000) + 's';
+
+    ctx.save();
+    if (shake > 0) ctx.translate(rand(-1, 1) * shake * C * 0.4, rand(-1, 1) * shake * C * 0.4);
+    drawWater(now);
+    plankton.forEach(function (p) { drawPlankton(p, now); });
+    anglers.forEach(function (an) { drawAngler(an, now); });
+    jellies.forEach(function (j) { drawJelly(j, a, now); });
+    if (lantern) drawLantern(lantern, a, now);
+    var pts = eelPoints(a);
+    drawEel(pts, now);
+    particles.forEach(function (p) {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x * C, p.y * C, C * p.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (state !== 'ready') drawDarkness(pts, a, now);
+    else { ctx.fillStyle = 'rgba(0, 2, 6, 0.45)'; ctx.fillRect(0, 0, SIZE, SIZE); }
+    drawOverlayText(now);
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+
+  // A posed scene behind the start screen
+  reset();
+  clock = 1000;
+  plankton = [{ x: 15, y: 9, phase: 0, speed: 2, born: 0 }, { x: 4, y: 5, phase: 2, speed: 2.2, born: 0 }, { x: 17, y: 16, phase: 4, speed: 1.8, born: 0 }];
+  jellies = [{ x: 12, y: 4, px: 12, py: 4, phase: 1, born: 0, moveEvery: 9, tick: 0 }];
+  lantern = { x: 6, y: 16, px: 6, py: 16, life: 99999, face: 1, tick: 0 };
+  anglers = [{ x: 17, y: 3, face: -1, born: 0, life: 99999 }];
+  eel = [[11, 11], [10, 11], [9, 11], [8, 11], [7, 12], [6, 12]];
+  eel[4] = [8, 12]; eel[5] = [7, 12];
+  prevEel = eel.map(function (s) { return s.slice(); });
+  state = 'ready';
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Recolors the Start Bootstrap Resume theme from orange to deep teal */
+:root {
+  --bs-primary: #0e6e7e;
+  --bs-primary-rgb: 14, 110, 126;
+  --bs-link-color: #0e6e7e;
+  --bs-link-hover-color: #0b5865;
+}
+
+.social-icons .social-icon:hover {
+  background-color: #0e6e7e;
+}
+
+.dev-icons .list-inline-item:hover {
+  color: #0e6e7e;
+}
