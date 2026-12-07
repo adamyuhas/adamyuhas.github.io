@@ -66,7 +66,7 @@
     <!-- Creatures -->
     <div class="section" id="creatures">
       <h2>Who lives down here</h2>
-      <p class="section-intro">Four animals that show how strange life gets once the sunlight is gone. I drew each one myself.</p>
+      <p class="section-intro">Four animals that show how strange life gets once the sunlight is gone.</p>
       <div class="creature-grid">
         <div class="creature">
           <img src="anglerfish.svg" alt="Illustration of a deep-sea anglerfish with a glowing lure">
@@ -150,8 +150,10 @@
     <div class="section" id="data">
       <h2>Every record dive, charted</h2>
       <p class="section-intro">Interactive Tableau dashboard of crewed dives, from the bathysphere in 1934 to the DSV <em>Limiting Factor</em> reaching the bottom of all five oceans. Hover over a sub to see each dive.</p>
-      <div class="tableau-frame">
-        <iframe src="https://public.tableau.com/views/DeepSeaExploration/ExplanatoryDashboard?:embed=y&amp;:showVizHome=no&amp;:display_count=no&amp;:toolbar=bottom" title="Deep Sea Exploration interactive Tableau dashboard" width="540" height="760" frameborder="0" allowfullscreen></iframe>
+      <div class="tableau-frame" id="tableauFrame">
+        <div class="tableau-scaler" id="tableauScaler">
+          <iframe src="https://public.tableau.com/views/DeepSeaExploration/ExplanatoryDashboard?:embed=y&amp;:showVizHome=no&amp;:display_count=no&amp;:toolbar=bottom" title="Deep Sea Exploration interactive Tableau dashboard" width="870" height="1212" frameborder="0" allowfullscreen></iframe>
+        </div>
       </div>
       <p class="credit">Dashboard: <a href="https://public.tableau.com/app/profile/teagan.ward2508/viz/DeepSeaExploration/ExplanatoryDashboard" target="_blank" rel="noopener">"Deep Sea Exploration" by Teagan Ward on Tableau Public</a></p>
     </div>
@@ -197,6 +199,20 @@
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       update();
+    })();
+
+    // Scale the fixed-size Tableau dashboard (870 x 1212) to fit its box
+    (function () {
+      var frame = document.getElementById('tableauFrame');
+      var scaler = document.getElementById('tableauScaler');
+      var W = 870, H = 1212, PAD = 32;
+      function fit() {
+        var s = Math.min(1, (frame.clientWidth - PAD) / W);
+        scaler.style.transform = 'scale(' + s + ')';
+        frame.style.height = Math.ceil(H * s + PAD) + 'px';
+      }
+      window.addEventListener('resize', fit);
+      fit();
     })();
   </script>
 </body>

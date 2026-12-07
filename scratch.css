@@ -391,16 +391,24 @@ em {
 
 /* ---------- Tableau ---------- */
 .tableau-frame {
-  max-width: 100%;
-  overflow-x: auto;
-  display: flex;
-  justify-content: center;
+  position: relative;
+  overflow: hidden;
   padding: 16px;
   background: #ffffff;
   border-radius: 16px;
 }
 
-.tableau-frame iframe {
+.tableau-scaler {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 870px;
+  height: 1212px;
+  margin-left: -435px;
+  transform-origin: top center;
+}
+
+.tableau-scaler iframe {
   display: block;
   border: 0;
 }
